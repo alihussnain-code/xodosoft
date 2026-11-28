@@ -300,6 +300,12 @@
   background-color: var(--theme-color-dark, #030303);
 }
 
+/* No page scrollbars while the preloader covers the screen; they return once it is hidden (display: none) */
+html:has(.xodo-preloader:not([style*="display: none"])),
+html:has(.xodo-preloader:not([style*="display: none"])) body {
+  overflow: hidden;
+}
+
 .preloader.xodo-preloader:before,
 .preloader.xodo-preloader:after {
   content: none;
