@@ -18,6 +18,14 @@ if (!function_exists('xodo_nav_class')) {
   }
 }
 ?>
+    <!-- Preloader (hidden by js/script.js once the page has loaded) -->
+    <div class="preloader xodo-preloader" aria-hidden="true">
+      <div class="xodo-preloader__inner">
+        <img class="xodo-preloader__logo" src="images/logo.svg" alt="" width="240" height="160">
+        <div class="xodo-preloader__bar"><span></span></div>
+      </div>
+    </div>
+
     <!-- Back-to-top start -->
     <div class="back-to-top-wrapper">
       <button id="back_to_top" type="button" class="back-to-top-btn">

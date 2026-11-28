@@ -272,3 +272,108 @@
 .main-menu .navigation > li.current:before {
   color: var(--xodo-accent, #4F88C5);
 }
+
+/* Inner page title background: the video is grey and the template tints it with a pure-red multiply layer.
+   Tint it with the brand blue instead. */
+.page-title .bg-video:before {
+  background-color: var(--xodo-accent, #4F88C5);
+}
+
+/* Home hero glow and video play icon were red/orange in the template - use the brand blue */
+.banner-section .banner-overlay {
+  background: radial-gradient(circle at 30% 50%, rgba(79, 136, 197, 0.35), transparent 60%);
+}
+
+.play-now .icon,
+.play-now-two:hover {
+  color: var(--xodo-accent-light, #62BCEA);
+}
+
+/* =========================================================
+   Preloader - dark, branded (markup lives in includes/header.php)
+   Replaces the template's "LOADING" text, which used a missing font on a white screen.
+   ========================================================= */
+.preloader.xodo-preloader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--theme-color-dark, #030303);
+}
+
+.preloader.xodo-preloader:before,
+.preloader.xodo-preloader:after {
+  content: none;
+}
+
+.xodo-preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: xodo-preloader-in 600ms ease-out both;
+}
+
+.xodo-preloader__logo {
+  width: 300px;
+  height: auto;
+  margin: -50px 0; /* logo.svg has wide empty padding - pull the bar closer */
+  animation: xodo-preloader-breathe 2.4s ease-in-out infinite;
+}
+
+.xodo-preloader__bar {
+  position: relative;
+  width: 180px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.xodo-preloader__bar span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--xodo-accent, #4F88C5), var(--xodo-accent-light, #62BCEA));
+  animation: xodo-preloader-bar 1.2s ease-in-out infinite;
+}
+
+@keyframes xodo-preloader-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes xodo-preloader-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(0.97); }
+}
+
+@keyframes xodo-preloader-bar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+@media (max-width: 575.98px) {
+  .xodo-preloader__logo {
+    width: 210px;
+    margin: -35px 0;
+  }
+
+  .xodo-preloader__bar {
+    width: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xodo-preloader__inner,
+  .xodo-preloader__logo,
+  .xodo-preloader__bar span {
+    animation: none;
+  }
+
+  .xodo-preloader__bar span {
+    width: 100%;
+  }
+}

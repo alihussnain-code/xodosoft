@@ -57,7 +57,6 @@ $service = array_merge([
 <body class="tm-magic-cursor">
   <div class="page-wrapper">
 
-  <div class="preloader"></div>
 
     <?php $currentPage = 'service'; include __DIR__ . '/header.php'; ?>
 

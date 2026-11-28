@@ -21,7 +21,6 @@
 <body class="tm-magic-cursor">
   <div class="page-wrapper">
 
-  <div class="preloader"></div>
 
     <?php $currentPage = 'about'; include 'includes/header.php'; ?>
 
