@@ -47,9 +47,12 @@ include_once __DIR__ . '/services.php';
                         aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                     </div>
                     <div class="h5 get-title">Get the latest inspiration & insights</div>
-                    <form action="#">
-                      <input type="text" name="email" id="email2" placeholder="Enter your email">
-                      <button type="submit"><i class="fa-sharp fa-regular fa-paper-plane"></i></button>
+                    <form action="api/subscribe.php" method="post" class="xodo-newsletter-form" data-ajax-form data-compact>
+                      <input type="email" name="email" id="email2" placeholder="Enter your email" data-label="Email"
+                        required maxlength="190" autocomplete="email">
+                      <input type="text" name="website" class="xodo-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                      <button type="submit" aria-label="Subscribe"><i class="fa-sharp fa-regular fa-paper-plane"></i></button>
+                      <div class="xodo-form-msg" aria-live="polite"></div>
                     </form>
                   </div>
                 </div>

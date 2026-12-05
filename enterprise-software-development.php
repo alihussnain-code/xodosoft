@@ -2,6 +2,7 @@
 $service = [
   'file'      => 'enterprise-software-development.php',
   'title'     => 'Enterprise and Custom Software Development',
+  'image'     => 'images/resource/service-details-enterprise.jpg',
   'headline'  => 'Software Built Around the Way Your Business Works',
   'intro'     => [
     'Off-the-shelf software rarely fits complex or specialised requirements. XodoSoft designs and builds custom software that aligns technology with your processes, your users and your operational goals.',

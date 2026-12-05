@@ -2,6 +2,7 @@
 $service = [
   'file'      => 'web-mobile-app-development.php',
   'title'     => 'Web and Mobile Application Development',
+  'image'     => 'images/resource/service-details-web-mobile.jpg',
   'headline'  => 'Digital Applications Designed for Real Business Use',
   'intro'     => [
     'XodoSoft builds modern web and mobile applications that connect users with the information, processes and services they need.',

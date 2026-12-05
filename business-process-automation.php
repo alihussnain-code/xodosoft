@@ -2,6 +2,7 @@
 $service = [
   'file'      => 'business-process-automation.php',
   'title'     => 'Business Process Automation',
+  'image'     => 'images/resource/service-details-automation.jpg',
   'headline'  => 'Turn Manual Processes into Connected Digital Workflows',
   'intro'     => [
     'Manual approvals, repetitive data entry, spreadsheet tracking and disconnected processes slow organisations down and weaken control.',

@@ -1,3 +1,9 @@
+<?php
+require_once __DIR__ . '/includes/site-data.php';
+$reviews = site_reviews();
+$reviewAverage = site_review_average($reviews);
+$homeBlogs = site_latest_blogs(3);
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -628,6 +634,7 @@
         <!-- FAQ's Section -->
 
         <!-- Testimonial Section -->
+        <?php if ($reviews) : ?>
         <section class="testimonial-section denge-fade">
           <div class="inner-container">
             <div class="container">
@@ -647,19 +654,15 @@
                     <div class="inner-info">
                       <div class="review-box">
                         <div class="review-shape"><img src="images/icons/review-shape1.png" alt=""></div>
-                        <div class="review-number">4.9</div>
+                        <div class="review-number"><?php echo e($reviewAverage ?? '5.0'); ?></div>
                       </div>
                       <div class="image">
-                        <img src="images/resource/testi4-1.jpg" alt="">
-                        <img src="images/resource/testi4-2.jpg" alt="">
-                        <img src="images/resource/testi4-3.jpg" alt="">
+                        <?php foreach (array_slice($reviews, 0, 3) as $review) : ?>
+                        <img src="<?php echo e(upload_url('reviews', $review['photo'])); ?>" alt="<?php echo e($review['name']); ?>">
+                        <?php endforeach; ?>
                       </div>
                       <div class="review">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
+                        <?php echo rating_stars(round((float) ($reviewAverage ?? 5))); ?>
                       </div>
                       <div class="text">2k+ satisfied customers</div>
                     </div>
@@ -669,87 +672,29 @@
                   <div class="swiper-outer denge-fade">
                     <div class="swiper testimonial-swiper-layout1 p-0">
                       <div class="swiper-wrapper">
+                        <?php foreach ($reviews as $review) : ?>
                         <div class="swiper-slide">
                           <div class="testimonial-block">
                             <div class="inner-block">
                               <div class="testimonial-box">
                                 <div class="review">
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
+                                  <?php echo rating_stars($review['rating']); ?>
                                 </div>
-                                <div class="text">Working with this agency was a game-changer! They transformed our
-                                  online presence with a <span>sleek design and smart digital strategy that delivered
-                                    real results</span></div>
+                                <div class="text"><?php echo e($review['review_text']); ?></div>
                                 <div class="author-info">
-                                  <div class="thumb"><img src="images/resource/testi1-1.jpg" alt=""></div>
+                                  <div class="thumb"><img src="<?php echo e(upload_url('reviews', $review['photo'])); ?>" alt="<?php echo e($review['name']); ?>"></div>
                                   <div class="info">
-                                    <div class="h5 name">Arlene McCoy</div>
-                                    <span class="designation">Marketing </span>
+                                    <div class="h5 name"><?php echo e($review['name']); ?></div>
+                                    <span class="designation"><?php echo e($review['designation']); ?></span>
                                   </div>
                                 </div>
                                 <div class="quote-icon"><img src="images/icons/quote-icon1.png" alt=""></div>
                               </div>
-                              <div class="image"><img src="images/resource/testimonial1-1.jpg" alt=""></div>
+                              <div class="image"><img src="<?php echo e(upload_url('reviews', $review['photo'])); ?>" alt="<?php echo e($review['name']); ?>"></div>
                             </div>
                           </div>
                         </div>
-                        <div class="swiper-slide">
-                          <div class="testimonial-block">
-                            <div class="inner-block">
-                              <div class="testimonial-box">
-                                <div class="review">
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                </div>
-                                <div class="text">Working with this agency was a game-changer! They transformed our
-                                  online presence with a <span>sleek design and smart digital strategy that delivered
-                                    real results</span></div>
-                                <div class="author-info">
-                                  <div class="thumb"><img src="images/resource/testi1-1.jpg" alt=""></div>
-                                  <div class="info">
-                                    <div class="h5 name">Arlene McCoy</div>
-                                    <span class="designation">Marketing </span>
-                                  </div>
-                                </div>
-                                <div class="quote-icon"><img src="images/icons/quote-icon1.png" alt=""></div>
-                              </div>
-                              <div class="image"><img src="images/resource/testimonial1-1.jpg" alt=""></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="swiper-slide">
-                          <div class="testimonial-block">
-                            <div class="inner-block">
-                              <div class="testimonial-box">
-                                <div class="review">
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                  <i class="fas fa-star"></i>
-                                </div>
-                                <div class="text">Working with this agency was a game-changer! They transformed our
-                                  online presence with a <span>sleek design and smart digital strategy that delivered
-                                    real results</span></div>
-                                <div class="author-info">
-                                  <div class="thumb"><img src="images/resource/testi1-1.jpg" alt=""></div>
-                                  <div class="info">
-                                    <div class="h5 name">Arlene McCoy</div>
-                                    <span class="designation">Marketing </span>
-                                  </div>
-                                </div>
-                                <div class="quote-icon"><img src="images/icons/quote-icon1.png" alt=""></div>
-                              </div>
-                              <div class="image"><img src="images/resource/testimonial1-1.jpg" alt=""></div>
-                            </div>
-                          </div>
-                        </div>
+                        <?php endforeach; ?>
                       </div>
                     </div>
                     <div class="swiper-arry">
@@ -762,9 +707,11 @@
             </div>
           </div>
         </section>
+        <?php endif; ?>
         <!-- Testimonial Section -->
 
         <!-- Blog Section -->
+        <?php if ($homeBlogs) : ?>
         <section class="blog-section denge-fade pb-90">
           <div class="container">
             <div class="sec-title">
@@ -783,57 +730,27 @@
               </div>
             </div>
             <div class="row g-24">
+              <?php foreach ($homeBlogs as $post) : $postUrl = blog_url($post['slug']); $postImg = upload_url('blogs', $post['image']); ?>
               <div class="col-xxl-4 col-lg-6">
                 <div class="blog-block denge-fade">
                   <div class="inner-block">
-                    <div class="image"><a href="blog.php"><img src="images/resource/blog1-1.jpg" alt=""><img
-                          src="images/resource/blog1-1.jpg" alt=""></a></div>
+                    <div class="image"><a href="<?php echo e($postUrl); ?>"><img src="<?php echo e($postImg); ?>" alt="<?php echo e($post['title']); ?>"><img
+                          src="<?php echo e($postImg); ?>" alt=""></a></div>
                     <div class="content">
                       <div class="inner">
-                        <div class="post-meta"><span class="date">June 29, 2026</span></div>
-                        <div class="h4 title"><a href="blog.php">Why Every Business Needs Strong Online
-                            Presence</a></div>
-                        <a href="blog.php" class="read-more">Read More</a>
+                        <div class="post-meta"><span class="date"><?php echo e(blog_date($post['published_at'])); ?></span></div>
+                        <div class="h4 title"><a href="<?php echo e($postUrl); ?>"><?php echo e($post['title']); ?></a></div>
+                        <a href="<?php echo e($postUrl); ?>" class="read-more">Read More</a>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="col-xxl-4 col-lg-6">
-                <div class="blog-block denge-fade">
-                  <div class="inner-block">
-                    <div class="image"><a href="blog.php"><img src="images/resource/blog1-2.jpg" alt=""><img
-                          src="images/resource/blog1-2.jpg" alt=""></a></div>
-                    <div class="content">
-                      <div class="inner">
-                        <div class="post-meta"><span class="date">June 29, 2026</span></div>
-                        <div class="h4 title"><a href="blog.php">Why Every Business Needs Strong Online
-                            Presence</a></div>
-                        <a href="blog.php" class="read-more">Read More</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-xxl-4 col-lg-6">
-                <div class="blog-block denge-fade">
-                  <div class="inner-block">
-                    <div class="image"><a href="blog.php"><img src="images/resource/blog1-3.jpg" alt=""><img
-                          src="images/resource/blog1-3.jpg" alt=""></a></div>
-                    <div class="content">
-                      <div class="inner">
-                        <div class="post-meta"><span class="date">June 29, 2026</span></div>
-                        <div class="h4 title"><a href="blog.php">Why Every Business Needs Strong Online
-                            Presence</a></div>
-                        <a href="blog.php" class="read-more">Read More</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <?php endforeach; ?>
             </div>
           </div>
         </section>
+        <?php endif; ?>
         <!-- Blog Section -->
 
         <!-- Contact Section-->
@@ -866,12 +783,15 @@
                 </div>
                 <div class="contact-column col-xxl-5 col-xl-6">
                   <div class="inner-column denge-fade">
-                    <form action="#">
-                      <input type="text" name="name" id="name" placeholder="Full Name*">
-                      <input type="text" name="name" id="email" placeholder="Email*">
-                      <input class="number" type="tel" placeholder="Phone Number*">
-                      <textarea name="form_message" placeholder="Comment*"></textarea>
-                      <button class="theme-btn-one" type="button">Let’s Contact <i
+                    <form action="api/contact.php" method="post" data-ajax-form>
+                      <input type="hidden" name="source" value="home_page">
+                      <input type="text" name="website" class="xodo-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                      <input type="text" name="name" id="name" placeholder="Full Name*" data-label="Full name" required minlength="2" maxlength="100" autocomplete="name">
+                      <input type="email" name="email" id="email" placeholder="Email*" data-label="Email" required maxlength="190" autocomplete="email">
+                      <input class="number" type="tel" name="phone" id="phone" placeholder="Phone Number*" data-label="Phone number" required maxlength="30" autocomplete="tel">
+                      <textarea name="message" placeholder="Comment*" data-label="Comment" required minlength="10" maxlength="5000"></textarea>
+                      <div class="xodo-form-msg" aria-live="polite"></div>
+                      <button class="theme-btn-one" type="submit">Let’s Contact <i
                           class="fa-light fa-arrow-up-right"></i></button>
                     </form>
                   </div>
@@ -909,6 +829,7 @@
   <script src="js/SplitText.min.js"></script>
   <script src="js/script.js"></script>
   <script src="js/custom.js"></script>
+  <script src="js/site-forms.js"></script>
 </body>
 
 </html>

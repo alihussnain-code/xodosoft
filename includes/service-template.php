@@ -223,5 +223,6 @@ $service = array_merge([
 <script src="js/custom-gsap.js"></script>
 <script src="js/script.js"></script>
 <script src="js/custom.js"></script>
+<script src="js/site-forms.js"></script>
 </body>
 </html>

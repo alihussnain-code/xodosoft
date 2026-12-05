@@ -1,0 +1,385 @@
+/* =========================================================
+   XodoSoft Admin Dashboard
+   Separate from the website styles. Built on Bootstrap 5.3 (CDN).
+   ========================================================= */
+:root {
+  --dash-accent: #4F88C5;
+  --dash-accent-dark: #3f71a8;
+  --dash-accent-light: #62BCEA;
+  --dash-navy: #1d2838;
+  --dash-navy-2: #253246;
+  --dash-bg: #f3f6fa;
+  --dash-sidebar-w: 250px;
+}
+
+/* Brand colour for Bootstrap primary components */
+.btn-primary {
+  --bs-btn-bg: var(--dash-accent);
+  --bs-btn-border-color: var(--dash-accent);
+  --bs-btn-hover-bg: var(--dash-accent-dark);
+  --bs-btn-hover-border-color: var(--dash-accent-dark);
+  --bs-btn-active-bg: var(--dash-accent-dark);
+  --bs-btn-active-border-color: var(--dash-accent-dark);
+  --bs-btn-disabled-bg: var(--dash-accent);
+  --bs-btn-disabled-border-color: var(--dash-accent);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--dash-accent);
+  --bs-btn-border-color: var(--dash-accent);
+  --bs-btn-hover-bg: var(--dash-accent);
+  --bs-btn-hover-border-color: var(--dash-accent);
+  --bs-btn-active-bg: var(--dash-accent);
+  --bs-btn-active-border-color: var(--dash-accent);
+}
+
+.text-bg-primary { background-color: var(--dash-accent) !important; }
+.page-link { color: var(--dash-accent); }
+.active > .page-link, .page-link.active { background-color: var(--dash-accent); border-color: var(--dash-accent); }
+a { color: var(--dash-accent); }
+a:hover { color: var(--dash-accent-dark); }
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+  border-color: var(--dash-accent-light);
+  box-shadow: 0 0 0 0.2rem rgba(79, 136, 197, 0.2);
+}
+.form-check-input:checked { background-color: var(--dash-accent); border-color: var(--dash-accent); }
+
+/* ---- Layout ------------------------------------------------------------------- */
+.dash-body {
+  min-height: 100vh;
+  background-color: var(--dash-bg);
+}
+
+.dash-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  width: var(--dash-sidebar-w);
+  padding: 12px 12px 16px;
+  overflow-y: auto;
+  background-color: var(--dash-navy);
+  transition: transform 250ms ease;
+}
+
+.dash-brand {
+  display: flex;
+  justify-content: center;
+  margin: -16px 0 -10px;
+}
+
+.dash-brand img {
+  width: 170px;
+  height: auto;
+}
+
+.dash-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dash-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.dash-nav__link .bi {
+  font-size: 1.1rem;
+}
+
+.dash-nav__link:hover {
+  color: #ffffff;
+  background-color: var(--dash-navy-2);
+}
+
+.dash-nav__link.is-active {
+  color: #ffffff;
+  background-color: var(--dash-accent);
+}
+
+.dash-nav__site {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  padding-top: 16px;
+}
+
+.dash-main {
+  margin-left: var(--dash-sidebar-w);
+  min-height: 100vh;
+}
+
+.dash-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e3e8ef;
+}
+
+.dash-topbar__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.dash-topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.dash-content {
+  padding: 28px;
+}
+
+.dash-backdrop {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .dash-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .dash-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .dash-sidebar.is-open + .dash-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+    display: block;
+    background-color: rgba(15, 23, 42, 0.45);
+  }
+
+  .dash-main {
+    margin-left: 0;
+  }
+
+  .dash-topbar,
+  .dash-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* ---- Cards & tables ----------------------------------------------------------- */
+.card {
+  border: 1px solid #e3e8ef;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.card-header,
+.card-footer {
+  background-color: #ffffff;
+  border-color: #e3e8ef;
+}
+
+.card-header:first-child {
+  border-radius: 14px 14px 0 0;
+}
+
+.table > thead th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #6b7686;
+  background-color: #f8fafc;
+}
+
+.dash-stat {
+  color: inherit;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.dash-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.08);
+}
+
+.dash-stat__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  font-size: 1.4rem;
+  color: var(--dash-accent);
+  background-color: rgba(79, 136, 197, 0.12);
+}
+
+.dash-stat__value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--dash-navy);
+}
+
+.dash-stat__label {
+  font-weight: 600;
+  color: #344054;
+}
+
+.dash-thumb {
+  width: 64px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: #e9eef5;
+}
+
+.dash-avatar {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: #e9eef5;
+}
+
+.dash-preview {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e3e8ef;
+}
+
+.dash-preview--square {
+  max-width: 200px;
+  aspect-ratio: 1 / 1;
+}
+
+.dash-stars {
+  color: #f5b301;
+}
+
+.dash-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background-color: var(--dash-accent);
+}
+
+.dash-unread td {
+  background-color: #f6f9fd;
+}
+
+.dash-message {
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #e3e8ef;
+  white-space: normal;
+  line-height: 1.7;
+}
+
+.dash-checklist {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.form-label:has(.dash-counter) {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.dash-counter {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: #6b7686;
+}
+
+.dash-counter.is-over {
+  color: var(--bs-danger);
+}
+
+/* Rich text editor (Summernote Lite) */
+.note-editor.note-frame {
+  border-radius: 10px;
+  border-color: #dee2e6;
+}
+
+.note-editor.is-invalid {
+  border-color: var(--bs-danger) !important;
+}
+
+/* ---- Login page ------------------------------------------------------------- */
+.dash-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: radial-gradient(circle at 20% 20%, rgba(79, 136, 197, 0.25), transparent 50%), var(--dash-navy);
+}
+
+.dash-login__card {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 32px 32px;
+  border-radius: 18px;
+  background-color: #ffffff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.dash-login__logo {
+  display: block;
+  width: 220px;
+  height: auto;
+  margin: 0 auto -18px;
+}
+
+/* Bootstrap table cells set their own text colour - make sure stars stay gold */
+.dash-stars .bi {
+  color: #f5b301;
+}
+
+/* Phones: let tables scroll sideways instead of squeezing every column */
+@media (max-width: 767.98px) {
+  .table-responsive > .table {
+    min-width: 720px;
+  }
+}
+
+/* Unread badge stays visible on the highlighted (blue) menu item */
+.dash-nav__link.is-active .badge {
+  background-color: #ffffff !important;
+  color: var(--dash-accent) !important;
+}
+
+/* Editor: images uploaded into the article */
+.note-editable img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Only uploads are allowed inside articles - hide the "Image URL" option in the picture dialog */
+.note-modal .note-group-image-url {
+  display: none;
+}

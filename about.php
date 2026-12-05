@@ -53,8 +53,8 @@
                   <div class="sub-title denge-words">Company About Us</div>
                 </div>
                 <div class="image-box">
-                  <div class="image1 img-reveal"><img src="images/resource/about3-1.png" alt=""></div>
-                  <div class="image2 img-reveal"><img src="images/resource/about3-2.png" alt=""></div>
+                  <div class="image1 img-reveal"><img src="images/resource/about3-1.jpg" alt=""></div>
+                  <div class="image2 img-reveal"><img src="images/resource/about3-2.jpg" alt=""></div>
                 </div>
               </div>
             </div>
@@ -304,5 +304,6 @@
 <script src="js/custom-gsap.js"></script>
 <script src="js/script.js"></script>
 <script src="js/custom.js"></script>
+<script src="js/site-forms.js"></script>
 </body>
 </html>

@@ -57,37 +57,39 @@
                 <div class="h3 title split-text split-in-right">Feel free to write</div>
               </div>
               <!-- Contact Form -->
-              <form id="contact_form" name="contact_form" class="" action="includes/sendmail.php" method="post">
+              <form id="contact_form" name="contact_form" action="api/contact.php" method="post" data-ajax-form>
+                <input type="hidden" name="source" value="contact_page">
+                <input type="text" name="website" class="xodo-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <div class="row">
                   <div class="col-sm-6">
                     <div class="mb-3">
-                      <input name="form_name" class="form-control" type="text" placeholder="Enter Name">
+                      <input name="name" class="form-control" type="text" placeholder="Enter Name" data-label="Name" required minlength="2" maxlength="100" autocomplete="name">
                     </div>
                   </div>
                   <div class="col-sm-6">
                     <div class="mb-3">
-                      <input name="form_email" class="form-control required email" type="email" placeholder="Enter Email">
+                      <input name="email" class="form-control" type="email" placeholder="Enter Email" data-label="Email" required maxlength="190" autocomplete="email">
                     </div>
                   </div>
                 </div>
                 <div class="row">
                   <div class="col-sm-6">
                     <div class="mb-3">
-                      <input name="form_subject" class="form-control required" type="text" placeholder="Enter Subject">
+                      <input name="subject" class="form-control" type="text" placeholder="Enter Subject" data-label="Subject" required minlength="3" maxlength="150">
                     </div>
                   </div>
                   <div class="col-sm-6">
                     <div class="mb-3">
-                      <input name="form_phone" class="form-control" type="text" placeholder="Enter Phone">
+                      <input name="phone" class="form-control" type="tel" placeholder="Enter Phone" data-label="Phone" maxlength="30" autocomplete="tel">
                     </div>
                   </div>
                 </div>
                 <div class="mb-3">
-                  <textarea name="form_message" class="form-control required" rows="7" placeholder="Enter Message"></textarea>
+                  <textarea name="message" class="form-control" rows="7" placeholder="Enter Message" data-label="Message" required minlength="10" maxlength="5000"></textarea>
                 </div>
+                <div class="xodo-form-msg mb-3" aria-live="polite"></div>
                 <div class="mb-5 theme-btn-main">
-                  <input name="form_botcheck" class="form-control" type="hidden" value="">
-                  <button type="submit" class="theme-btn-six mb-2 mb-sm-0" data-loading-text="Please wait...">
+                  <button type="submit" class="theme-btn-six mb-2 mb-sm-0">
                     <span class="btn-title">Send message</span>
                   </button>
                 </div>
@@ -173,8 +175,6 @@
 <script src="js/custom-gsap.js"></script>
 <script src="js/script.js"></script>
 <script src="js/custom.js"></script>
-<script src="js/jquery.validate.min.js"></script>
-<script src="js/jquery.form.min.js"></script>
-<script src="js/custom-contact.js"></script>
+<script src="js/site-forms.js"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 $service = [
   'file'      => 'digital-commerce-solutions.php',
   'title'     => 'Digital Commerce Solutions',
+  'image'     => 'images/resource/service-details-commerce.jpg',
   'headline'  => 'Digital Commerce Connected to Business Operations',
   'intro'     => [
     'Successful e-commerce needs more than an attractive storefront. Products, inventory, payments, orders and customer information all have to work together behind the customer experience.',

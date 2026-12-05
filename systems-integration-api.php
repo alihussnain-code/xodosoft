@@ -2,6 +2,7 @@
 $service = [
   'file'      => 'systems-integration-api.php',
   'title'     => 'Systems Integration and API Development',
+  'image'     => 'images/resource/service-details-integration.jpg',
   'headline'  => 'Connect Applications. Unify Information. Reduce Manual Work.',
   'intro'     => [
     'Many organisations run several software platforms that were never designed to work together. The result is duplicate data entry, fragmented information, delayed reporting and inefficient processes.',
