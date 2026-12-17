@@ -228,7 +228,7 @@ $homeBlogs = site_latest_blogs(3);
                   <div class="col-xxl-3 offset-xxl-3 col-xl-4 offset-xl-2">
                     <div class="button-box">
                       <div class="text2 denge-words">12+ years of impact!</div>
-                      <a href="product.php" class="theme-btn-one denge-fade">View All Portfolio <i
+                      <a href="retail-pos-erp.php" class="theme-btn-one denge-fade">View All Products <i
                           class="fa-light fa-arrow-up-right"></i></a>
                     </div>
                   </div>
@@ -238,13 +238,13 @@ $homeBlogs = site_latest_blogs(3);
                 <div class="col-lg-6">
                   <div class="project-block denge-fade">
                     <div class="inner-block">
-                      <div class="icon"><a href="product.php"><i
+                      <div class="icon"><a href="retail-pos-erp.php" aria-label="Retail POS ERP"><i
                             class="fa-light fa-arrow-up-right"></i></a></div>
-                      <div class="image"><a href="product.php"><img src="images/resource/project1-1.jpg"
-                            alt=""><img src="images/resource/project1-1.jpg" alt=""></a></div>
+                      <div class="image"><a href="retail-pos-erp.php"><img src="images/products/retail-pos/card.jpg"
+                            alt="Retail clothing store interior"><img src="images/products/retail-pos/card.jpg" alt=""></a></div>
                       <div class="content">
-                        <div class="h5 title"><a href="product.php">Brand Guidelines</a></div>
-                        <div class="post-meta"><span class="date">2025</span><span class="category">Branding</span>
+                        <div class="h5 title"><a href="retail-pos-erp.php">Retail POS ERP</a></div>
+                        <div class="post-meta"><span class="date">Product</span><span class="category">Retail</span>
                         </div>
                       </div>
                     </div>
@@ -253,43 +253,13 @@ $homeBlogs = site_latest_blogs(3);
                 <div class="col-lg-6">
                   <div class="project-block denge-fade">
                     <div class="inner-block">
-                      <div class="icon"><a href="product.php"><i
+                      <div class="icon"><a href="textile-erp.php" aria-label="Textile ERP"><i
                             class="fa-light fa-arrow-up-right"></i></a></div>
-                      <div class="image"><a href="product.php"><img src="images/resource/project1-2.jpg"
-                            alt=""><img src="images/resource/project1-2.jpg" alt=""></a></div>
+                      <div class="image"><a href="textile-erp.php"><img src="images/products/textile-erp/card.jpg"
+                            alt="Textile factory production floor"><img src="images/products/textile-erp/card.jpg" alt=""></a></div>
                       <div class="content">
-                        <div class="h5 title"><a href="product.php">Content Strategy</a></div>
-                        <div class="post-meta"><span class="date">2025</span><span class="category">Branding</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-lg-6">
-                  <div class="project-block denge-fade">
-                    <div class="inner-block">
-                      <div class="icon"><a href="product.php"><i
-                            class="fa-light fa-arrow-up-right"></i></a></div>
-                      <div class="image"><a href="product.php"><img src="images/resource/project1-3.jpg"
-                            alt=""><img src="images/resource/project1-3.jpg" alt=""></a></div>
-                      <div class="content">
-                        <div class="h5 title"><a href="product.php">Social Media Campaign</a></div>
-                        <div class="post-meta"><span class="date">2025</span><span class="category">Branding</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-lg-6">
-                  <div class="project-block denge-fade">
-                    <div class="inner-block">
-                      <div class="icon"><a href="product.php"><i
-                            class="fa-light fa-arrow-up-right"></i></a></div>
-                      <div class="image"><a href="product.php"><img src="images/resource/project1-4.jpg"
-                            alt=""><img src="images/resource/project1-4.jpg" alt=""></a></div>
-                      <div class="content">
-                        <div class="h5 title"><a href="product.php">Design Dock</a></div>
-                        <div class="post-meta"><span class="date">2025</span><span class="category">Branding</span>
+                        <div class="h5 title"><a href="textile-erp.php">Textile ERP</a></div>
+                        <div class="post-meta"><span class="date">Product</span><span class="category">Manufacturing</span>
                         </div>
                       </div>
                     </div>
@@ -378,6 +348,8 @@ $homeBlogs = site_latest_blogs(3);
         </section>
         <!-- Services Section -->
 
+        <?php /* ===== PRICING SECTION HIDDEN =====
+           To show it again, delete this line and the matching "END HIDDEN PRICING" line below.
         <!-- Pricing Section -->
         <section class="pricing-section denge-fade">
           <div class="inner-container">
@@ -525,6 +497,7 @@ $homeBlogs = site_latest_blogs(3);
           </div>
         </section>
         <!-- Pricing Section -->
+        ===== END HIDDEN PRICING ===== */ ?>
 
         <!-- Video Section -->
         <section class="video-section denge-fade">

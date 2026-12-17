@@ -67,7 +67,7 @@ include_once __DIR__ . '/services.php';
                         <li><a href="index.php">Home</a></li>
                         <li><a href="about.php">About</a></li>
                         <li><a href="<?php echo $xodoServicesHome; ?>">Services</a></li>
-                        <li><a href="product.php">Products</a></li>
+                        <li><a href="retail-pos-erp.php">Products</a></li>
                         <li><a href="contact.php">Contact Us</a></li>
                       </ul>
                     </div>

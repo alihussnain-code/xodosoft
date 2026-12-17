@@ -1,3 +1,9 @@
+<?php
+// Pre-fill the subject when arriving from a "Request a Demo" button, e.g. contact.php?subject=Demo%20request%3A%20Textile%20ERP
+$prefillSubject = isset($_GET['subject']) && is_string($_GET['subject'])
+  ? htmlspecialchars(mb_substr(trim($_GET['subject']), 0, 150), ENT_QUOTES, 'UTF-8')
+  : '';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,7 +81,7 @@
                 <div class="row">
                   <div class="col-sm-6">
                     <div class="mb-3">
-                      <input name="subject" class="form-control" type="text" placeholder="Enter Subject" data-label="Subject" required minlength="3" maxlength="150">
+                      <input name="subject" class="form-control" type="text" placeholder="Enter Subject" data-label="Subject" required minlength="3" maxlength="150" value="<?php echo $prefillSubject; ?>">
                     </div>
                   </div>
                   <div class="col-sm-6">

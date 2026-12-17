@@ -68,10 +68,10 @@ if (!function_exists('xodo_nav_class')) {
                     </ul>
                   </li>
                   <li<?php echo xodo_nav_class('product', $currentPage, 'dropdown'); ?>>
-                    <a href="product.php">Products</a>
+                    <a href="retail-pos-erp.php">Products</a>
                     <ul>
-                      <li><a href="product.php">Retail POS ERP</a></li>
-                      <li><a href="product.php">Textile ERP</a></li>
+                      <li><a href="retail-pos-erp.php">Retail POS ERP</a></li>
+                      <li><a href="textile-erp.php">Textile ERP</a></li>
                     </ul>
                   </li>
                   <li<?php echo xodo_nav_class('blogs', $currentPage); ?>>

@@ -254,7 +254,7 @@
                 <div class="inner-block">
                   <div class="image"><img src="images/resource/service3-1.jpg" alt="mask image"></div>
                   <div class="icon"><img src="images/icons/service-icon3-1.png" alt="icon"></div>
-                  <div class="h4 title"><a href="product.php">Ready-Made Products</a></div>
+                  <div class="h4 title"><a href="retail-pos-erp.php">Ready-Made Products</a></div>
                   <div class="text">Proven products like our Retail POS ERP and Textile ERP, ready to configure for your business.</div>
                 </div>
               </div>

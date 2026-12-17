@@ -1,0 +1,740 @@
+/* =========================================================
+   Textile ERP product page (textile-erp.php only)
+   Platform-style layout: centered hero with wide media, interactive production stepper,
+   bento grid, split story, segment cards, cloud/configurable panels, numbered list, tech band.
+   ========================================================= */
+:root {
+  --tex-accent: var(--xodo-accent, #4F88C5);
+  --tex-accent-light: var(--xodo-accent-light, #62BCEA);
+  --tex-navy: var(--xodo-navy, #475C7B);
+  --tex-surface: #0e1116;
+  --tex-surface-2: #141920;
+  --tex-line: rgba(255, 255, 255, 0.08);
+  --tex-muted: rgba(229, 229, 229, 0.65);
+}
+
+/* ---- Shared ---------------------------------------------------------------------- */
+.tex-kicker {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--tex-accent-light);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tex-head {
+  max-width: 760px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.tex-title {
+  margin: 0 0 16px;
+  font-size: 46px;
+  line-height: 1.15;
+  text-align: center;
+  color: #ffffff;
+}
+
+.tex-lead {
+  margin: 0 auto;
+  color: var(--tex-muted);
+  font-size: 18px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.tex-body {
+  color: var(--tex-muted);
+  line-height: 1.75;
+}
+
+.tex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.tex-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border-radius: 50px;
+  border: 1px solid rgba(98, 188, 234, 0.45);
+  color: var(--tex-accent-light);
+  font-weight: 500;
+  transition: all 300ms ease;
+}
+
+.tex-btn-outline:hover {
+  background-color: rgba(79, 136, 197, 0.15);
+  color: #ffffff;
+}
+
+/* ---- Hero ----------------------------------------------------------------------------- */
+.tex-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 200px 0 100px;
+  background: linear-gradient(180deg, #07101c 0%, #030303 75%);
+}
+
+.tex-hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(98, 188, 234, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(98, 188, 234, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at top, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse at top, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.tex-hero__intro {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.tex-hero__intro .tex-actions {
+  justify-content: center;
+}
+
+.tex-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--tex-line);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+}
+
+.tex-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--tex-accent-light);
+  box-shadow: 0 0 0 4px rgba(98, 188, 234, 0.2);
+  animation: tex-pulse 2s ease-in-out infinite;
+}
+
+@keyframes tex-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(98, 188, 234, 0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(98, 188, 234, 0.05); }
+}
+
+.tex-hero__title {
+  margin: 26px 0 22px;
+  font-size: 60px;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.tex-hero__title span {
+  background: linear-gradient(90deg, var(--tex-accent-light), var(--tex-accent));
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+.tex-hero__text {
+  max-width: 700px;
+  margin: 0 auto 36px;
+  color: var(--tex-muted);
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.tex-hero__media {
+  position: relative;
+  padding: 10px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, rgba(98, 188, 234, 0.35), rgba(79, 136, 197, 0.05) 50%, rgba(98, 188, 234, 0.25));
+}
+
+.tex-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+
+.tex-hero__stat {
+  position: absolute;
+  left: 40px;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: rgba(7, 12, 20, 0.88);
+  border: 1px solid var(--tex-line);
+  backdrop-filter: blur(8px);
+}
+
+.tex-hero__stat strong {
+  color: var(--tex-accent-light);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.tex-hero__stat span {
+  max-width: 130px;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+/* ---- Production stepper ---------------------------------------------------------------- */
+.tex-lifecycle {
+  padding: 110px 0;
+}
+
+.tex-stepper {
+  position: relative;
+  padding: 36px;
+  border-radius: 28px;
+  background-color: var(--tex-surface);
+  border: 1px solid var(--tex-line);
+}
+
+.tex-stepper__progress {
+  height: 4px;
+  margin-bottom: 26px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.tex-stepper__progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--tex-accent), var(--tex-accent-light));
+  transition: width 400ms ease;
+}
+
+.tex-stepper__steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.tex-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--tex-line);
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  text-align: left;
+  transition: all 250ms ease;
+}
+
+.tex-step:hover {
+  color: #ffffff;
+  border-color: rgba(98, 188, 234, 0.35);
+}
+
+.tex-step.is-active,
+.tex-step.is-done {
+  color: #ffffff;
+}
+
+.tex-step.is-active {
+  background-color: var(--tex-surface-2);
+  border-color: var(--tex-accent);
+}
+
+.tex-step:focus-visible {
+  outline: 2px solid var(--tex-accent-light);
+  outline-offset: 3px;
+}
+
+.tex-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tex-step.is-done .tex-step__num {
+  border-color: var(--tex-accent);
+  color: var(--tex-accent-light);
+}
+
+.tex-step.is-active .tex-step__num {
+  border-color: var(--tex-accent);
+  background-color: var(--tex-accent);
+  color: #ffffff;
+}
+
+.tex-step__label {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.tex-stage {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.tex-stage.is-active {
+  animation: tex-stage-in 500ms ease both;
+}
+
+@keyframes tex-stage-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tex-stage__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--tex-accent), var(--tex-navy));
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.tex-stage__count {
+  display: block;
+  color: var(--tex-accent-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tex-stage h3 {
+  margin: 8px 0 14px;
+  font-size: 34px;
+  color: #ffffff;
+}
+
+.tex-stage p {
+  margin: 0;
+  color: var(--tex-muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.tex-stage__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.tex-stepper__pause {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+}
+
+.tex-stepper__pause:hover {
+  color: #ffffff;
+}
+
+/* ---- Bento -------------------------------------------------------------------------------- */
+.tex-connected {
+  padding: 110px 0;
+  background-color: #07090c;
+  border-top: 1px solid var(--tex-line);
+  border-bottom: 1px solid var(--tex-line);
+}
+
+.tex-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tex-bento__image {
+  grid-row: span 2;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.tex-bento__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tex-bento__card {
+  padding: 28px;
+  border-radius: 22px;
+  background-color: var(--tex-surface);
+  border: 1px solid var(--tex-line);
+  transition: border-color 300ms ease, transform 300ms ease;
+}
+
+.tex-bento__card:hover {
+  border-color: rgba(98, 188, 234, 0.45);
+  transform: translateY(-3px);
+}
+
+.tex-bento__card--wide {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #10203a 0%, var(--tex-surface) 70%);
+}
+
+.tex-bento__card i {
+  font-size: 28px;
+  color: var(--tex-accent-light);
+}
+
+.tex-bento__card h3 {
+  margin: 16px 0 8px;
+  font-size: 21px;
+  color: #ffffff;
+}
+
+.tex-bento__card p {
+  margin: 0;
+  color: var(--tex-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---- Local market ------------------------------------------------------------------------ */
+.tex-local {
+  padding: 120px 0;
+}
+
+.tex-local__media {
+  position: relative;
+}
+
+.tex-local__media::after {
+  content: "";
+  position: absolute;
+  right: -16px;
+  bottom: -16px;
+  width: 60%;
+  height: 60%;
+  border-radius: 24px;
+  border: 2px solid rgba(98, 188, 234, 0.35);
+  z-index: -1;
+}
+
+.tex-local__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+
+/* ---- Segments ------------------------------------------------------------------------------ */
+.tex-segments {
+  padding: 0 0 120px;
+}
+
+.tex-segment {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background-color: var(--tex-surface);
+  border: 1px solid var(--tex-line);
+  transition: border-color 300ms ease;
+}
+
+.tex-segment:hover {
+  border-color: rgba(98, 188, 234, 0.45);
+}
+
+.tex-segment img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 600ms ease;
+}
+
+.tex-segment:hover img {
+  transform: scale(1.05);
+}
+
+.tex-segment__body {
+  padding: 24px;
+}
+
+.tex-segment__body h3 {
+  margin-bottom: 10px;
+  font-size: 21px;
+  color: #ffffff;
+}
+
+.tex-segment__body p {
+  margin: 0;
+  color: var(--tex-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---- Cloud + configurable panels --------------------------------------------------------- */
+.tex-flex {
+  padding: 0 0 120px;
+}
+
+.tex-panel {
+  height: 100%;
+  padding: 44px;
+  border-radius: 26px;
+  background-color: var(--tex-surface);
+  border: 1px solid var(--tex-line);
+}
+
+.tex-panel--accent {
+  background: linear-gradient(160deg, #10203a 0%, #0b0f15 70%);
+  border-color: rgba(98, 188, 234, 0.25);
+}
+
+.tex-panel__title {
+  margin-bottom: 14px;
+  font-size: 34px;
+  color: #ffffff;
+}
+
+.tex-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 26px;
+  border-radius: 18px;
+}
+
+.tex-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.tex-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--tex-line);
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.tex-checklist i {
+  color: var(--tex-accent-light);
+}
+
+/* ---- Why list ------------------------------------------------------------------------------- */
+.tex-why {
+  padding: 110px 0;
+  background-color: #07090c;
+  border-top: 1px solid var(--tex-line);
+}
+
+.tex-why__intro {
+  position: sticky;
+  top: 120px;
+}
+
+.tex-why__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tex-why;
+}
+
+.tex-why__list li {
+  position: relative;
+  padding: 26px 0 26px 86px;
+  border-bottom: 1px solid var(--tex-line);
+  counter-increment: tex-why;
+}
+
+.tex-why__list li::before {
+  content: counter(tex-why, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 22px;
+  color: var(--tex-accent);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tex-why__list h3 {
+  margin-bottom: 6px;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.tex-why__list p {
+  margin: 0;
+  color: var(--tex-muted);
+}
+
+/* ---- Tech band ------------------------------------------------------------------------------- */
+.tex-tech {
+  padding: 0 0 110px;
+  background-color: #07090c;
+}
+
+.tex-tech__box {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 44px;
+  border-radius: 24px;
+  background: linear-gradient(90deg, rgba(79, 136, 197, 0.18), rgba(79, 136, 197, 0.04));
+  border: 1px solid rgba(98, 188, 234, 0.25);
+}
+
+.tex-tech__logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  background-color: var(--tex-accent);
+  color: #ffffff;
+  font-size: 34px;
+}
+
+.tex-tech__box .tex-kicker {
+  margin-bottom: 6px;
+}
+
+.tex-tech__box h2 {
+  margin-bottom: 8px;
+  font-size: 30px;
+  color: #ffffff;
+}
+
+.tex-tech__box p {
+  margin: 0;
+  color: var(--tex-muted);
+}
+
+/* ---- CTA ---------------------------------------------------------------------------------- */
+.tex-cta {
+  position: relative;
+  padding: 130px 0;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+}
+
+.tex-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(7, 16, 28, 0.82) 0%, rgba(3, 3, 3, 0.95) 75%);
+}
+
+.tex-cta__content {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.tex-cta__content h2 {
+  margin-bottom: 16px;
+  font-size: 48px;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.tex-cta__content p {
+  margin-bottom: 34px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+}
+
+/* Reveal on scroll (class added by js/product-textile-erp.js) */
+.tex-js [data-tex-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.tex-js [data-tex-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Responsive ------------------------------------------------------------------------------ */
+@media (max-width: 1199.98px) {
+  .tex-hero__title { font-size: 48px; }
+  .tex-stepper__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tex-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tex-bento__image { grid-row: auto; grid-column: span 2; max-height: 320px; }
+}
+
+@media (max-width: 991.98px) {
+  .tex-hero { padding: 160px 0 80px; }
+  .tex-title, .tex-cta__content h2 { font-size: 38px; }
+  .tex-stage { grid-template-columns: 1fr; gap: 26px; }
+  .tex-why__intro { position: static; }
+  .tex-lifecycle, .tex-connected, .tex-why { padding: 80px 0; }
+}
+
+@media (max-width: 767.98px) {
+  .tex-hero__title { font-size: 38px; }
+  .tex-hero__stat { position: static; margin-top: 12px; }
+  .tex-stepper { padding: 22px; }
+  .tex-stepper__steps { display: flex; overflow-x: auto; padding-bottom: 6px; }
+  .tex-step { flex: 0 0 150px; }
+  .tex-bento { grid-template-columns: 1fr; }
+  .tex-bento__card--wide, .tex-bento__image { grid-column: auto; }
+  .tex-checklist { grid-template-columns: 1fr; }
+  .tex-panel { padding: 28px; }
+  .tex-tech__box { flex-direction: column; align-items: flex-start; padding: 30px; }
+  .tex-why__list li { padding-left: 64px; }
+  .tex-why__list li::before { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tex-badge__dot, .tex-stage.is-active { animation: none; }
+  .tex-js [data-tex-reveal] { opacity: 1; transform: none; transition: none; }
+}
